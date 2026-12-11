@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register – STREETIVA</title>
+  <meta name="description" content="Create your STREETIVA account to report and track streetlight faults in your city.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    .auth-page { min-height: 100vh; padding-top: 70px; background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%); display: flex; align-items: center; padding-bottom: 40px; }
+    .auth-container { max-width: 540px; width: 100%; margin: 0 auto; padding: 20px; }
+    .auth-card { background: white; border-radius: 24px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border: 1px solid var(--border); }
+    .auth-logo { text-align: center; margin-bottom: 28px; }
+    .auth-logo .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .auth-logo .logo span { color: var(--accent); }
+    .auth-logo p { color: var(--text-muted); font-size: 0.875rem; margin-top: 4px; }
+    .input-group { position: relative; }
+    .input-group .form-control { padding-right: 44px; }
+    .input-group .toggle-pwd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; color: var(--text-muted); font-size: 0.9rem; cursor: pointer; }
+    .strength-bar { height: 4px; border-radius: 2px; background: var(--border); margin-top: 6px; overflow: hidden; }
+    .strength-fill { height: 100%; border-radius: 2px; transition: all 0.3s; width: 0%; }
+    [data-theme="dark"] .auth-card { background: var(--card-bg); }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo"><div class="logo-icon">💡</div>STREET<span>IVA</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="login.html" class="nav-link">Login</a></li>
+    <li><a href="register.html" class="nav-link active">Register</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="toast-container" id="toast-container"></div>
+<div class="auth-page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo">💡 STREET<span>IVA</span></div>
+        <p>Create your citizen account</p>
+      </div>
+      <div id="alert-box"></div>
+      <form id="register-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name <span>*</span></label>
+            <input type="text" class="form-control" id="name" placeholder="John Doe" required>
+            <div class="form-error" id="name-error"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number <span>*</span></label>
+            <input type="tel" class="form-control" id="phone" placeholder="9876543210" required>
+            <div class="form-error" id="phone-error"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address <span>*</span></label>
+          <input type="email" class="form-control" id="email" placeholder="you@example.com" required>
+          <div class="form-error" id="email-error"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Home Address <span>*</span></label>
+          <input type="text" class="form-control" id="address" placeholder="123 Main St, City, State" required>
+          <div class="form-error" id="address-error"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Password <span>*</span></label>
+            <div class="input-group">
+              <input type="password" class="form-control" id="password" placeholder="Min 6 characters" required oninput="checkStrength(this.value)">
+              <button type="button" class="toggle-pwd" onclick="togglePwd('password', this)">👁</button>
+            </div>
+            <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+            <div class="form-hint" id="strength-text">Enter a password</div>
+            <div class="form-error" id="password-error"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password <span>*</span></label>
+            <div class="input-group">
+              <input type="password" class="form-control" id="confirm-password" placeholder="Repeat password" required>
+              <button type="button" class="toggle-pwd" onclick="togglePwd('confirm-password', this)">👁</button>
+            </div>
+            <div class="form-error" id="confirm-error"></div>
+          </div>
+        </div>
+        <div style="margin-bottom:20px;padding:12px;background:var(--bg-secondary);border-radius:var(--radius-sm);font-size:0.8rem;color:var(--text-muted)">
+          By registering, you agree to use this platform for genuine fault reporting only.
+        </div>
+        <button type="submit" class="btn btn-primary w-full btn-lg" id="submit-btn">Create Account 🚀</button>
+        <p style="text-align:center;margin-top:20px;font-size:0.875rem;color:var(--text-muted)">Already have an account? <a href="login.html" style="color:var(--primary);font-weight:600">Sign in</a></p>
+        <p style="text-align:center;margin-top:8px;font-size:0.8rem;color:var(--text-muted)">Admin or Technician? <a href="admin-login.html" style="color:var(--text-muted);text-decoration:underline">Admin Login</a> | <a href="technician-login.html" style="color:var(--text-muted);text-decoration:underline">Technician Login</a></p>
+      </form>
+    </div>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script>
+if (isLoggedIn()) {
+  const u = getUser();
+  window.location.href = u.role === 'admin' ? 'admin/dashboard.html' : u.role === 'technician' ? 'technician/dashboard.html' : 'dashboard.html';
+}
+function togglePwd(id, btn) {
+  const inp = document.getElementById(id);
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  btn.textContent = inp.type === 'password' ? '👁' : '🙈';
+}
+function checkStrength(val) {
+  const fill = document.getElementById('strength-fill');
+  const text = document.getElementById('strength-text');
+  let score = 0;
+  if (val.length >= 6) score++;
+  if (val.length >= 10) score++;
+  if (/[A-Z]/.test(val)) score++;
+  if (/[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+  const levels = [{w:'20%',c:'var(--error)',t:'Very Weak'},{w:'40%',c:'var(--warning)',t:'Weak'},{w:'60%',c:'var(--accent)',t:'Fair'},{w:'80%',c:'var(--success)',t:'Strong'},{w:'100%',c:'#15803D',t:'Very Strong'}];
+  const l = levels[Math.min(score, 4)];
+  fill.style.width = l.w; fill.style.background = l.c; text.textContent = l.t;
+}
+document.getElementById('register-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  let valid = true;
+  const fields = ['name','email','phone','address','password'];
+  fields.forEach(f => { document.getElementById(f).classList.remove('error'); document.getElementById(f+'-error').textContent = ''; });
+  document.getElementById('confirm-error').textContent = '';
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const password = document.getElementById('password').value;
+  const confirm = document.getElementById('confirm-password').value;
+  if (!name) { document.getElementById('name').classList.add('error'); document.getElementById('name-error').textContent = 'Name is required'; valid = false; }
+  if (!email || !/^[^@]+@[^@]+\.[^@]+$/.test(email)) { document.getElementById('email').classList.add('error'); document.getElementById('email-error').textContent = 'Valid email is required'; valid = false; }
+  if (!phone || phone.length < 10) { document.getElementById('phone').classList.add('error'); document.getElementById('phone-error').textContent = 'Valid phone number required'; valid = false; }
+  if (!address) { document.getElementById('address').classList.add('error'); document.getElementById('address-error').textContent = 'Address is required'; valid = false; }
+  if (!password || password.length < 6) { document.getElementById('password').classList.add('error'); document.getElementById('password-error').textContent = 'Password must be at least 6 characters'; valid = false; }
+  if (password !== confirm) { document.getElementById('confirm-password').classList.add('error'); document.getElementById('confirm-error').textContent = 'Passwords do not match'; valid = false; }
+  if (!valid) return;
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true; btn.textContent = 'Creating Account...';
+  try {
+    const data = await api.post('/auth/register', { name, email, phone, address, password, confirmPassword: confirm });
+    setAuth(data.token, data.user);
+    showToast('Account created successfully! Welcome to STREETIVA!', 'success');
+    setTimeout(() => window.location.href = 'dashboard.html', 1200);
+  } catch (err) {
+    document.getElementById('alert-box').innerHTML = `<div class="alert alert-error">❌ ${err.message}</div>`;
+    btn.disabled = false; btn.textContent = 'Create Account 🚀';
+  }
+});
+</script>
+</body>
+</html>
