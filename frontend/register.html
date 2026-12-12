@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Register – STREETIVA</title>
+  <title>Register - STREETIVA</title>
   <meta name="description" content="Create your STREETIVA account to report and track streetlight faults in your city.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,14 +27,14 @@
 </head>
 <body>
 <nav class="navbar" id="navbar">
-  <a href="index.html" class="nav-logo"><div class="logo-icon">💡</div>STREET<span>IVA</span></a>
+  <a href="index.html" class="nav-logo"><div class="logo-icon">STREETIVA</div>STREET<span>IVA</span></a>
   <ul class="nav-links" id="nav-links">
     <li><a href="index.html" class="nav-link">Home</a></li>
     <li><a href="login.html" class="nav-link">Login</a></li>
     <li><a href="register.html" class="nav-link active">Register</a></li>
   </ul>
   <div class="nav-actions">
-    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">Dark Mode</button>
     <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -43,7 +43,7 @@
   <div class="auth-container">
     <div class="auth-card">
       <div class="auth-logo">
-        <div class="logo">💡 STREET<span>IVA</span></div>
+        <div class="logo">STREETIVA STREET<span>IVA</span></div>
         <p>Create your citizen account</p>
       </div>
       <div id="alert-box"></div>
@@ -75,7 +75,7 @@
             <label class="form-label">Password <span>*</span></label>
             <div class="input-group">
               <input type="password" class="form-control" id="password" placeholder="Min 6 characters" required oninput="checkStrength(this.value)">
-              <button type="button" class="toggle-pwd" onclick="togglePwd('password', this)">👁</button>
+              <button type="button" class="toggle-pwd" onclick="togglePwd('password', this)">Show</button>
             </div>
             <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
             <div class="form-hint" id="strength-text">Enter a password</div>
@@ -85,7 +85,7 @@
             <label class="form-label">Confirm Password <span>*</span></label>
             <div class="input-group">
               <input type="password" class="form-control" id="confirm-password" placeholder="Repeat password" required>
-              <button type="button" class="toggle-pwd" onclick="togglePwd('confirm-password', this)">👁</button>
+              <button type="button" class="toggle-pwd" onclick="togglePwd('confirm-password', this)">Show</button>
             </div>
             <div class="form-error" id="confirm-error"></div>
           </div>
@@ -93,7 +93,7 @@
         <div style="margin-bottom:20px;padding:12px;background:var(--bg-secondary);border-radius:var(--radius-sm);font-size:0.8rem;color:var(--text-muted)">
           By registering, you agree to use this platform for genuine fault reporting only.
         </div>
-        <button type="submit" class="btn btn-primary w-full btn-lg" id="submit-btn">Create Account 🚀</button>
+        <button type="submit" class="btn btn-primary w-full btn-lg" id="submit-btn">Create Account </button>
         <p style="text-align:center;margin-top:20px;font-size:0.875rem;color:var(--text-muted)">Already have an account? <a href="login.html" style="color:var(--primary);font-weight:600">Sign in</a></p>
         <p style="text-align:center;margin-top:8px;font-size:0.8rem;color:var(--text-muted)">Admin or Technician? <a href="admin-login.html" style="color:var(--text-muted);text-decoration:underline">Admin Login</a> | <a href="technician-login.html" style="color:var(--text-muted);text-decoration:underline">Technician Login</a></p>
       </form>
@@ -109,7 +109,7 @@ if (isLoggedIn()) {
 function togglePwd(id, btn) {
   const inp = document.getElementById(id);
   inp.type = inp.type === 'password' ? 'text' : 'password';
-  btn.textContent = inp.type === 'password' ? '👁' : '🙈';
+  btn.textContent = inp.type === 'password' ? 'Show' : 'Hide';
 }
 function checkStrength(val) {
   const fill = document.getElementById('strength-fill');
@@ -151,8 +151,8 @@ document.getElementById('register-form').addEventListener('submit', async functi
     showToast('Account created successfully! Welcome to STREETIVA!', 'success');
     setTimeout(() => window.location.href = 'dashboard.html', 1200);
   } catch (err) {
-    document.getElementById('alert-box').innerHTML = `<div class="alert alert-error">❌ ${err.message}</div>`;
-    btn.disabled = false; btn.textContent = 'Create Account 🚀';
+    document.getElementById('alert-box').innerHTML = `<div class="alert alert-error">Error: ${err.message}</div>`;
+    btn.disabled = false; btn.textContent = 'Create Account';
   }
 });
 </script>

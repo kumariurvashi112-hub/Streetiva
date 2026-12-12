@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STREETIVA – Brighter Streets. Smarter Cities.</title>
+  <title>STREETIVA  Brighter Streets. Smarter Cities.</title>
   <meta name="description" content="STREETIVA is a Smart Streetlight Fault Reporting, Monitoring and Management System. Report faulty streetlights, track complaints and help create safer communities.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
   <a href="index.html" class="nav-logo">
-    <div class="logo-icon">💡</div>
+    <div class="logo-icon"></div>
     STREET<span>IVA</span>
   </a>
   <ul class="nav-links" id="nav-links">
@@ -30,13 +30,13 @@
     <li id="nav-login"><a href="login.html" class="nav-link">Login</a></li>
     <li id="nav-register"><a href="register.html" class="nav-link">Register</a></li>
     <li id="nav-user-menu" style="display:none" class="flex gap-8 align-items-center">
-      <a href="dashboard.html" class="nav-link">👤 <span id="nav-user-name"></span></a>
-      <a href="notifications.html" class="nav-link notif-badge">🔔 <span id="notif-count-badge" class="count" style="display:none">0</span></a>
+      <a href="dashboard.html" class="nav-link"> <span id="nav-user-name"></span></a>
+      <a href="notifications.html" class="nav-link notif-badge"> <span id="notif-count-badge" class="count" style="display:none">0</span></a>
       <button onclick="logout()" class="btn btn-sm" style="background:var(--error-light);color:var(--error)">Logout</button>
     </li>
   </ul>
   <div class="nav-actions">
-    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle Theme"></button>
     <button class="hamburger" id="hamburger">
       <span></span><span></span><span></span>
     </button>
@@ -58,7 +58,7 @@
         Let's Make Every <span class="highlight">Street</span> <span class="accent">Brighter.</span>
       </h1>
       <p class="hero-desc">
-        Report streetlight faults, monitor repair progress and help create safer communities with STREETIVA — your smart city companion.
+        Report streetlight faults, monitor repair progress and help create safer communities with STREETIVA  your smart city companion.
       </p>
       <div class="hero-actions">
         <a href="report-fault.html" class="btn btn-primary btn-lg">
@@ -178,23 +178,23 @@
 
         <!-- Status overlay card -->
         <rect x="30" y="30" width="150" height="55" rx="12" fill="white" opacity="0.95"/>
-        <text x="42" y="52" font-family="Poppins,sans-serif" font-size="11" font-weight="600" fill="#1E293B">🟢 Streetlight #SL001</text>
-        <text x="42" y="70" font-family="Poppins,sans-serif" font-size="10" fill="#64748B">Status: Working ✓</text>
+        <text x="42" y="52" font-family="Poppins,sans-serif" font-size="11" font-weight="600" fill="#1E293B"> Streetlight #SL001</text>
+        <text x="42" y="70" font-family="Poppins,sans-serif" font-size="10" fill="#64748B">Status: Working </text>
 
         <rect x="320" y="30" width="160" height="55" rx="12" fill="white" opacity="0.95"/>
-        <text x="332" y="52" font-family="Poppins,sans-serif" font-size="11" font-weight="600" fill="#EF4444">🔴 Streetlight #SL002</text>
-        <text x="332" y="70" font-family="Poppins,sans-serif" font-size="10" fill="#64748B">Fault Detected ⚠</text>
+        <text x="332" y="52" font-family="Poppins,sans-serif" font-size="11" font-weight="600" fill="#EF4444"> Streetlight #SL002</text>
+        <text x="332" y="70" font-family="Poppins,sans-serif" font-size="10" fill="#64748B">Fault Detected </text>
       </svg>
       <!-- Floating info cards -->
       <div class="hero-float-card card-1">
-        <div class="icon" style="background:#DCFCE7">✅</div>
+        <div class="icon" style="background:#DCFCE7"></div>
         <div>
           <div style="font-size:0.65rem;color:var(--text-muted)">Last Resolved</div>
           <div>Streetlight Fixed!</div>
         </div>
       </div>
       <div class="hero-float-card card-2">
-        <div class="icon" style="background:#FEF3C7">⚡</div>
+        <div class="icon" style="background:#FEF3C7"></div>
         <div>
           <div style="font-size:0.65rem;color:var(--text-muted)">Response Time</div>
           <div>Avg. 2.4 Hours</div>
@@ -213,32 +213,32 @@
     </div>
     <div class="stats-grid" id="stats-grid">
       <div class="stat-card">
-        <div class="stat-icon" style="background:#EFF6FF">💡</div>
+        <div class="stat-icon" style="background:#EFF6FF"></div>
         <div class="stat-number" id="stat-sl-total">--</div>
         <div class="stat-label">Total Streetlights</div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon" style="background:#DCFCE7">✅</div>
+        <div class="stat-icon" style="background:#DCFCE7"></div>
         <div class="stat-number" id="stat-sl-working" style="color:var(--success)">--</div>
         <div class="stat-label">Working Lights</div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon" style="background:#FEE2E2">🔴</div>
+        <div class="stat-icon" style="background:#FEE2E2"></div>
         <div class="stat-number" id="stat-sl-faulty" style="color:var(--error)">--</div>
         <div class="stat-label">Faulty Lights</div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon" style="background:#EFF6FF">📋</div>
+        <div class="stat-icon" style="background:#EFF6FF"></div>
         <div class="stat-number" id="stat-total">--</div>
         <div class="stat-label">Total Complaints</div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon" style="background:#DCFCE7">🏆</div>
+        <div class="stat-icon" style="background:#DCFCE7"></div>
         <div class="stat-number" id="stat-resolved" style="color:var(--success)">--</div>
         <div class="stat-label">Resolved</div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon" style="background:#FEF3C7">⏳</div>
+        <div class="stat-icon" style="background:#FEF3C7"></div>
         <div class="stat-number" id="stat-pending" style="color:var(--warning)">--</div>
         <div class="stat-label">Pending</div>
       </div>
@@ -254,7 +254,7 @@
         <div class="section-badge">About STREETIVA</div>
         <h2 class="section-title" style="text-align:left">Smarter City Management Starts Here</h2>
         <p style="color:var(--text-muted);line-height:1.9;margin-bottom:20px">STREETIVA is a comprehensive Smart Streetlight Management Platform designed for modern cities. We bridge the gap between citizens and municipal authorities to ensure every street is safe, well-lit, and efficiently maintained.</p>
-        <p style="color:var(--text-muted);line-height:1.9;margin-bottom:28px">From fault reporting to real-time tracking and resolution — STREETIVA brings transparency, efficiency, and community engagement to urban infrastructure management.</p>
+        <p style="color:var(--text-muted);line-height:1.9;margin-bottom:28px">From fault reporting to real-time tracking and resolution  STREETIVA brings transparency, efficiency, and community engagement to urban infrastructure management.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px">
           <div style="padding:16px;background:var(--bg-secondary);border-radius:var(--radius-md);border:1px solid var(--border)">
             <div style="font-size:1.5rem;font-weight:800;color:var(--primary)">24/7</div>
@@ -273,24 +273,24 @@
             <div style="font-size:0.8rem;color:var(--text-muted)">Complaint Tracking</div>
           </div>
         </div>
-        <a href="about.html" class="btn btn-primary">Learn More About Us →</a>
+        <a href="about.html" class="btn btn-primary">Learn More About Us </a>
       </div>
       <div class="reveal" style="position:relative">
         <div style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-radius:24px;padding:40px;text-align:center;border:1px solid var(--border)">
-          <div style="font-size:5rem;margin-bottom:16px">🏙️</div>
+          <div style="font-size:5rem;margin-bottom:16px"></div>
           <h3 style="font-size:1.3rem;font-weight:700;margin-bottom:12px;color:var(--primary)">Smart City Vision</h3>
           <p style="color:var(--text-muted);font-size:0.875rem;line-height:1.8">Every streetlight matters. Every report counts. Together, we build safer, brighter communities.</p>
           <div style="margin-top:24px;display:flex;flex-direction:column;gap:12px">
             <div style="display:flex;align-items:center;gap:12px;padding:12px;background:white;border-radius:12px;text-align:left">
-              <span style="font-size:1.5rem">📡</span>
+              <span style="font-size:1.5rem"></span>
               <div><div style="font-weight:600;font-size:0.875rem">Real-time GPS Tracking</div><div style="color:var(--text-muted);font-size:0.75rem">Every streetlight location mapped</div></div>
             </div>
             <div style="display:flex;align-items:center;gap:12px;padding:12px;background:white;border-radius:12px;text-align:left">
-              <span style="font-size:1.5rem">🔔</span>
+              <span style="font-size:1.5rem"></span>
               <div><div style="font-weight:600;font-size:0.875rem">Instant Notifications</div><div style="color:var(--text-muted);font-size:0.75rem">Stay updated at every step</div></div>
             </div>
             <div style="display:flex;align-items:center;gap:12px;padding:12px;background:white;border-radius:12px;text-align:left">
-              <span style="font-size:1.5rem">📊</span>
+              <span style="font-size:1.5rem"></span>
               <div><div style="font-weight:600;font-size:0.875rem">Analytics Dashboard</div><div style="color:var(--text-muted);font-size:0.75rem">Data-driven city management</div></div>
             </div>
           </div>
@@ -311,25 +311,25 @@
     <div class="steps-grid">
       <div class="step-card reveal">
         <div class="step-number">1</div>
-        <div style="font-size:2rem;margin-bottom:12px">📸</div>
+        <div style="font-size:2rem;margin-bottom:12px"></div>
         <div class="step-title">Report the Fault</div>
         <p class="step-desc">Citizens report faulty streetlights with photos, GPS location and description through the app.</p>
       </div>
       <div class="step-card reveal">
         <div class="step-number">2</div>
-        <div style="font-size:2rem;margin-bottom:12px">🔍</div>
+        <div style="font-size:2rem;margin-bottom:12px"></div>
         <div class="step-title">Admin Verifies</div>
         <p class="step-desc">Our admin team verifies the complaint, sets priority and assigns it to the right technician.</p>
       </div>
       <div class="step-card reveal">
         <div class="step-number">3</div>
-        <div style="font-size:2rem;margin-bottom:12px">🔧</div>
+        <div style="font-size:2rem;margin-bottom:12px"></div>
         <div class="step-title">Technician Repairs</div>
         <p class="step-desc">The assigned technician visits the location, starts repair work and updates progress in real-time.</p>
       </div>
       <div class="step-card reveal">
         <div class="step-number">4</div>
-        <div style="font-size:2rem;margin-bottom:12px">✅</div>
+        <div style="font-size:2rem;margin-bottom:12px"></div>
         <div class="step-title">Complaint Resolved</div>
         <p class="step-desc">Admin verifies completion, closes the complaint and you receive a notification. Street is bright again!</p>
       </div>
@@ -359,12 +359,12 @@
       <div class="feature-card reveal">
         <div class="feature-icon" style="background:#FEF3C7"><i data-lucide="bell" style="width:24px;height:24px;color:var(--accent)"></i></div>
         <div class="feature-title">Instant Notifications</div>
-        <p class="feature-desc">Receive notifications at every step — from complaint receipt to technician assignment and final resolution.</p>
+        <p class="feature-desc">Receive notifications at every step  from complaint receipt to technician assignment and final resolution.</p>
       </div>
       <div class="feature-card reveal">
         <div class="feature-icon" style="background:#EFF6FF"><i data-lucide="shield" style="width:24px;height:24px;color:var(--primary)"></i></div>
         <div class="feature-title">Secure & Transparent</div>
-        <p class="feature-desc">Every action is logged and timestamped. Full audit trail from report to resolution — no data is ever lost.</p>
+        <p class="feature-desc">Every action is logged and timestamped. Full audit trail from report to resolution  no data is ever lost.</p>
       </div>
       <div class="feature-card reveal">
         <div class="feature-icon" style="background:#FEE2E2"><i data-lucide="zap" style="width:24px;height:24px;color:var(--error)"></i></div>
@@ -388,7 +388,7 @@
         <div class="section-badge">Live Feed</div>
         <h2 class="section-title" style="text-align:left;margin-bottom:0">Recently Reported Faults</h2>
       </div>
-      <a href="track-complaint.html" class="btn btn-secondary">View All →</a>
+      <a href="track-complaint.html" class="btn btn-secondary">View All </a>
     </div>
     <div id="recent-complaints" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px">
       <div style="text-align:center;padding:40px;color:var(--text-muted)"><div class="spinner" style="margin:0 auto 16px"></div>Loading recent complaints...</div>
@@ -402,7 +402,7 @@
     <div style="background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:24px;padding:60px 40px;text-align:center;position:relative;overflow:hidden">
       <div style="position:absolute;inset:0;background:url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"10\" cy=\"10\" r=\"2\" fill=\"white\" opacity=\"0.1\"/><circle cx=\"90\" cy=\"90\" r=\"3\" fill=\"white\" opacity=\"0.1\"/><circle cx=\"50\" cy=\"20\" r=\"1.5\" fill=\"white\" opacity=\"0.15\"/></svg>');opacity:0.3"></div>
       <div style="position:relative;z-index:1">
-        <div style="font-size:3rem;margin-bottom:16px">🌟</div>
+        <div style="font-size:3rem;margin-bottom:16px"></div>
         <h2 style="font-size:2rem;font-weight:800;color:white;margin-bottom:16px">Join Our Community</h2>
         <p style="color:rgba(255,255,255,0.85);max-width:500px;margin:0 auto 32px;line-height:1.8">Every report you submit makes your neighbourhood safer. Join thousands of citizens helping build smarter, brighter cities.</p>
         <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
@@ -432,7 +432,7 @@
       </div>
       <div class="faq-item reveal">
         <div class="faq-question" onclick="toggleFaq(this)">Will I be notified when my complaint is resolved? <span>+</span></div>
-        <div class="faq-answer">Yes! You receive in-app notifications at every stage — when your complaint is received, verified, a technician is assigned, repair begins, and when it's finally resolved.</div>
+        <div class="faq-answer">Yes! You receive in-app notifications at every stage  when your complaint is received, verified, a technician is assigned, repair begins, and when it's finally resolved.</div>
       </div>
       <div class="faq-item reveal">
         <div class="faq-question" onclick="toggleFaq(this)">What types of faults can I report? <span>+</span></div>
@@ -440,7 +440,7 @@
       </div>
       <div class="faq-item reveal">
         <div class="faq-question" onclick="toggleFaq(this)">How long does it take to resolve a complaint? <span>+</span></div>
-        <div class="faq-answer">Resolution time varies based on fault severity. Critical faults (exposed wires) are prioritized. Normal repairs are typically completed within 24–72 hours.</div>
+        <div class="faq-answer">Resolution time varies based on fault severity. Critical faults (exposed wires) are prioritized. Normal repairs are typically completed within 2472 hours.</div>
       </div>
       <div class="faq-item reveal">
         <div class="faq-question" onclick="toggleFaq(this)">Is STREETIVA free to use? <span>+</span></div>
@@ -460,15 +460,15 @@
         <p style="color:var(--text-muted);line-height:1.8;margin-bottom:28px">Have questions, suggestions or need help? We'd love to hear from you.</p>
         <div style="display:flex;flex-direction:column;gap:16px">
           <div style="display:flex;align-items:center;gap:14px;padding:16px;background:var(--bg-secondary);border-radius:var(--radius-md);border:1px solid var(--border)">
-            <div style="width:44px;height:44px;background:var(--primary-light);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.2rem">📧</div>
+            <div style="width:44px;height:44px;background:var(--primary-light);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.2rem"></div>
             <div><div style="font-weight:600;font-size:0.875rem">Email Us</div><div style="color:var(--text-muted);font-size:0.8rem">support@streetiva.com</div></div>
           </div>
           <div style="display:flex;align-items:center;gap:14px;padding:16px;background:var(--bg-secondary);border-radius:var(--radius-md);border:1px solid var(--border)">
-            <div style="width:44px;height:44px;background:var(--success-light);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.2rem">📞</div>
+            <div style="width:44px;height:44px;background:var(--success-light);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.2rem"></div>
             <div><div style="font-weight:600;font-size:0.875rem">Emergency Helpline</div><div style="color:var(--text-muted);font-size:0.8rem">1800-STREETIVA (24/7)</div></div>
           </div>
           <div style="display:flex;align-items:center;gap:14px;padding:16px;background:var(--bg-secondary);border-radius:var(--radius-md);border:1px solid var(--border)">
-            <div style="width:44px;height:44px;background:var(--warning-light);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.2rem">📍</div>
+            <div style="width:44px;height:44px;background:var(--warning-light);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.2rem"></div>
             <div><div style="font-weight:600;font-size:0.875rem">Our Office</div><div style="color:var(--text-muted);font-size:0.8rem">STREETIVA HQ, Smart City Zone</div></div>
           </div>
         </div>
@@ -493,7 +493,7 @@
               <label class="form-label">Message</label>
               <textarea class="form-control" id="contact-message" rows="4" placeholder="Tell us more..." required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary w-full">Send Message 📨</button>
+            <button type="submit" class="btn btn-primary w-full">Send Message </button>
           </form>
         </div>
       </div>
@@ -506,14 +506,14 @@
   <div class="footer-grid">
     <div class="footer-brand">
       <div class="nav-logo" style="color:white">
-        <div class="logo-icon">💡</div>
+        <div class="logo-icon"></div>
         STREET<span style="color:var(--accent)">IVA</span>
       </div>
       <p>Brighter Streets. Smarter Cities. STREETIVA is your partner in building safer, well-lit communities through smart technology and citizen participation.</p>
       <div style="display:flex;gap:12px;margin-top:20px">
-        <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;transition:var(--transition)" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">📘</a>
-        <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;transition:var(--transition)" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">🐦</a>
-        <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;transition:var(--transition)" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">📸</a>
+        <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;transition:var(--transition)" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"></a>
+        <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;transition:var(--transition)" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"></a>
+        <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;transition:var(--transition)" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"></a>
       </div>
     </div>
     <div class="footer-col">
@@ -539,8 +539,8 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2024 STREETIVA. All rights reserved. | Brighter Streets. Smarter Cities.</p>
-    <p>Built with ❤️ for Smart Cities</p>
+    <p> 2024 STREETIVA. All rights reserved. | Brighter Streets. Smarter Cities.</p>
+    <p>Built with  for Smart Cities</p>
   </div>
 </footer>
 
@@ -584,11 +584,11 @@ async function loadRecentComplaints() {
     const data = await fetch('http://localhost:5000/api/complaints/public/recent').then(r=>r.json());
     const container = document.getElementById('recent-complaints');
     if (!data.success || !data.complaints.length) {
-      container.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted)"><div style="font-size:3rem;margin-bottom:12px">📋</div><p>No complaints reported yet. Be the first to report!</p><a href="report-fault.html" class="btn btn-primary mt-16">Report a Fault</a></div>';
+      container.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted)"><div style="font-size:3rem;margin-bottom:12px"></div><p>No complaints reported yet. Be the first to report!</p><a href="report-fault.html" class="btn btn-primary mt-16">Report a Fault</a></div>';
       return;
     }
     const priorityColors = { Critical: 'var(--error)', High: 'var(--warning)', Medium: 'var(--primary)', Low: 'var(--success)' };
-    const statusIcons = { Submitted: '📤', Received: '📥', Verified: '✔️', 'Technician Assigned': '👷', 'Repair Started': '🔧', 'Repair Completed': '✅', Resolved: '🏆' };
+    const statusIcons = { Submitted: '', Received: '', Verified: '', 'Technician Assigned': '', 'Repair Started': '', 'Repair Completed': '', Resolved: '' };
     container.innerHTML = data.complaints.map(c => `
       <div class="complaint-card" onclick="window.location='track-complaint.html?id=${c.complaintID}'">
         <div class="complaint-card-header">
@@ -597,9 +597,9 @@ async function loadRecentComplaints() {
         </div>
         <div class="complaint-title">${c.faultCategory}</div>
         <div class="complaint-meta">
-          <span>📍 ${c.areaName}, ${c.city}</span>
-          <span>${statusIcons[c.status] || '⏳'} ${c.status}</span>
-          <span>🕐 ${timeAgo(c.createdAt)}</span>
+          <span> ${c.areaName}, ${c.city}</span>
+          <span>${statusIcons[c.status] || ''} ${c.status}</span>
+          <span> ${timeAgo(c.createdAt)}</span>
         </div>
       </div>`).join('');
   } catch {
@@ -611,7 +611,7 @@ function toggleFaq(el) {
   const answer = el.nextElementSibling;
   const isOpen = answer.classList.contains('open');
   document.querySelectorAll('.faq-answer').forEach(a => { a.classList.remove('open'); a.previousElementSibling.classList.remove('open'); a.previousElementSibling.querySelector('span').textContent = '+'; });
-  if (!isOpen) { answer.classList.add('open'); el.classList.add('open'); el.querySelector('span').textContent = '−'; }
+  if (!isOpen) { answer.classList.add('open'); el.classList.add('open'); el.querySelector('span').textContent = ''; }
 }
 
 document.getElementById('contact-form').addEventListener('submit', function(e) {
@@ -647,3 +647,4 @@ if (dashboardPages[role]) {
 </script>
 </body>
 </html>
+

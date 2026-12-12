@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>User Login – STREETIVA</title>
+  <title>User Login - STREETIVA</title>
   <meta name="description" content="Login to your STREETIVA account to report and track streetlight faults.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -23,14 +23,14 @@
 </head>
 <body>
 <nav class="navbar" id="navbar">
-  <a href="index.html" class="nav-logo"><div class="logo-icon">💡</div>STREET<span>IVA</span></a>
+  <a href="index.html" class="nav-logo"><div class="logo-icon">STREETIVA</div>STREET<span>IVA</span></a>
   <ul class="nav-links" id="nav-links">
     <li><a href="index.html" class="nav-link">Home</a></li>
     <li><a href="login.html" class="nav-link active">Login</a></li>
     <li><a href="register.html" class="nav-link">Register</a></li>
   </ul>
   <div class="nav-actions">
-    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">Dark Mode</button>
     <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -39,14 +39,14 @@
   <div class="auth-container">
     <div class="auth-card">
       <div style="text-align:center;margin-bottom:28px">
-        <div style="font-size:1.5rem;font-weight:800;color:var(--primary)">💡 STREET<span style="color:var(--accent)">IVA</span></div>
+        <div style="font-size:1.5rem;font-weight:800;color:var(--primary)">STREETIVA STREET<span style="color:var(--accent)">IVA</span></div>
         <p style="color:var(--text-muted);font-size:0.875rem;margin-top:4px">Sign in to your account</p>
       </div>
       <!-- Role selector -->
       <div class="login-roles">
-        <button class="role-btn active" id="role-user" onclick="selectRole('user')">👤 Citizen</button>
-        <button class="role-btn" id="role-admin" onclick="selectRole('admin')">🛡 Admin</button>
-        <button class="role-btn" id="role-technician" onclick="selectRole('technician')">🔧 Technician</button>
+        <button class="role-btn active" id="role-user" onclick="selectRole('user')">Citizen Citizen</button>
+        <button class="role-btn" id="role-admin" onclick="selectRole('admin')">Admin Admin</button>
+        <button class="role-btn" id="role-technician" onclick="selectRole('technician')">Technician Technician</button>
       </div>
       <div id="alert-box"></div>
       <form id="login-form" novalidate>
@@ -59,17 +59,17 @@
           <label class="form-label">Password <span>*</span></label>
           <div class="input-group">
             <input type="password" class="form-control" id="password" placeholder="Your password" required>
-            <button type="button" class="toggle-pwd" onclick="this.previousElementSibling.type=this.previousElementSibling.type==='password'?'text':'password';this.textContent=this.previousElementSibling.type==='password'?'👁':'🙈'">👁</button>
+            <button type="button" class="toggle-pwd" onclick="this.previousElementSibling.type=this.previousElementSibling.type==='password'?'text':'password';this.textContent=this.previousElementSibling.type==='password'?'Show':'Hide'">Show</button>
           </div>
           <div class="form-error" id="password-error"></div>
         </div>
         <div style="display:flex;justify-content:flex-end;margin-bottom:20px">
           <a href="#" style="font-size:0.8rem;color:var(--primary)">Forgot Password?</a>
         </div>
-        <button type="submit" class="btn btn-primary w-full btn-lg" id="login-btn">Sign In →</button>
+        <button type="submit" class="btn btn-primary w-full btn-lg" id="login-btn">Sign In -></button>
       </form>
       <div id="admin-note" style="display:none;margin-top:16px;padding:12px;background:var(--warning-light);border-radius:var(--radius-sm);font-size:0.8rem;color:var(--text-muted)">
-        🛡️ <strong>Admin Default:</strong> admin@streetiva.com / Admin@123
+        Admin <strong>Admin Default:</strong> admin@streetiva.com / Admin@123
       </div>
       <p style="text-align:center;margin-top:20px;font-size:0.875rem;color:var(--text-muted)">Don't have an account? <a href="register.html" style="color:var(--primary);font-weight:600">Register here</a></p>
     </div>
@@ -111,7 +111,7 @@ document.getElementById('login-form').addEventListener('submit', async function(
   e.preventDefault();
   document.getElementById('email-error').textContent = '';
   document.getElementById('password-error').textContent = '';
-  document.getElementById('alert-box').innerHTML = '';
+  document.getElementById('alert-box').innerHTML = `<div class="alert alert-error">Error: ${err.message}</div>`;
   const email = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value;
   if (!email) { document.getElementById('email-error').textContent = 'Email is required'; return; }
@@ -121,7 +121,7 @@ document.getElementById('login-form').addEventListener('submit', async function(
   try {
     const data = await api.post(endpoints[currentRole], { email, password });
     setAuth(data.token, data.user);
-    showToast(`Welcome back, ${data.user.name}! 👋`, 'success');
+    showToast(`Welcome back, ${data.user.name}! `, 'success');
     setTimeout(() => {
       const dashboardPages = {
     user: 'dashboard.html',
@@ -139,8 +139,8 @@ if (dest) {
 }
     }, 1000);
   } catch (err) {
-    document.getElementById('alert-box').innerHTML = `<div class="alert alert-error">❌ ${err.message}</div>`;
-    btn.disabled = false; btn.textContent = 'Sign In →';
+    document.getElementById('alert-box').innerHTML = `<div class="alert alert-error">Error: ${err.message}</div>`;
+    btn.disabled = false; btn.textContent = 'Sign In';
   }
 });
 </script>

@@ -42,7 +42,7 @@ function showToast(message, type = 'info', duration = 4000) {
   const icons = { success: 'check-circle', error: 'x-circle', info: 'info', warning: 'alert-triangle' };
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;
-  toast.innerHTML = `<i data-lucide="${icons[type] || 'info'}" style="width:18px;height:18px;flex-shrink:0;margin-top:1px"></i><div><div class="toast-title">${type.charAt(0).toUpperCase() + type.slice(1)}</div><div class="toast-msg">${message}</div></div><button class="toast-close" onclick="this.closest('.toast').remove()">✕</button>`;
+  toast.innerHTML = `<i data-lucide="${icons[type] || 'info'}" style="width:18px;height:18px;flex-shrink:0;margin-top:1px"></i><div><div class="toast-title">${type.charAt(0).toUpperCase() + type.slice(1)}</div><div class="toast-msg">${message}</div></div><button class="toast-close" onclick="this.closest('.toast').remove()"></button>`;
   container.appendChild(toast);
   if (window.lucide) lucide.createIcons();
   setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateX(100%)'; toast.style.transition = 'all 0.3s'; setTimeout(() => toast.remove(), 300); }, duration);
@@ -54,7 +54,7 @@ function requireAuth(role = null) {
   const user = getUser();
   if (role && user.role !== role) {
     showToast(`Access denied. ${role} account required.`, 'error');
-    setTimeout(() => window.location.href = '/', 1500);
+    setTimeout(() => window.location.href = 'index.html', 1500);
     return false;
   }
   return user;
@@ -63,7 +63,7 @@ function requireAuth(role = null) {
 function logout() {
   clearAuth();
   showToast('Logged out successfully', 'success');
-  setTimeout(() => window.location.href = '/index.html', 1000);
+  setTimeout(() => window.location.href = 'index.html', 1000);
 }
 
 // ===== Navbar Auth State =====
@@ -139,7 +139,7 @@ function toggleTheme() {
 }
 function updateThemeIcon(theme) {
   const btn = document.getElementById('theme-toggle');
-  if (btn) btn.innerHTML = theme === 'dark' ? '☀️' : '🌙';
+  if (btn) btn.innerHTML = theme === 'dark' ? '' : '';
 }
 
 // ===== Mobile Nav =====
@@ -182,3 +182,4 @@ document.addEventListener('DOMContentLoaded', () => {
   loadNotifCount();
   if (window.lucide) lucide.createIcons();
 });
+
