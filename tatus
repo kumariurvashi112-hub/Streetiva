@@ -1,0 +1,7 @@
+warning: in the working copy of 'frontend/index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/js/api.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/login.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/register.html', LF will be replaced by CRLF the next time Git touches it
+frontend/index.html:650: new blank line at EOF.
+frontend/js/api.js:185: new blank line at EOF.
+frontend/technician-login.html:146: new blank line at EOF.

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technician Login – STREETIVA</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        .page-wrap {
+            max-width: 1100px;
+            margin: 110px auto 60px;
+            padding: 0 22px
+        }
+
+        .page-head {
+            margin-bottom: 28px
+        }
+
+        .page-head h1 {
+            font-size: 2rem;
+            color: var(--text)
+        }
+
+        .page-head p {
+            color: var(--text-muted)
+        }
+
+        .panel {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 18px 0;
+            box-shadow: var(--shadow-sm)
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 12px 0
+        }
+
+        .field input,
+        .field textarea,
+        .field select {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--bg);
+            color: var(--text);
+            width: 100%
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 11px 18px;
+            border-radius: 9px
+        }
+
+        .muted {
+            color: var(--text-muted)
+        }
+
+        .result {
+            margin-top: 16px
+        }
+
+        .table-wrap {
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        td,
+        th {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: left
+        }
+
+        .stat {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary)
+        }
+
+        .status {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 9px;
+            border-radius: 20px;
+            font-size: .8rem
+        }
+
+        @media(max-width:700px) {
+            .page-head h1 {
+                font-size: 1.6rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar"><a href="index.html" class="nav-logo">
+            <div class="logo-icon">💡</div>STREET<span>IVA</span>
+        </a>
+        <div class="nav-actions"><button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙</button>
+        </div>
+    </nav>
+    <div class="toast-container" id="toast-container"></div>
+    <main class="page-wrap" style="max-width:520px">
+        <header class="page-head">
+            <h1>Technician Login</h1>
+            <p>Sign in to view your assigned repair jobs.</p>
+        </header>
+        <form class="panel" id="techLogin"><label class="field">Email<input type="email" name="email"
+                    required></label><label class="field">Password<input type="password" name="password"
+                    required></label><button class="btn-primary">Sign in as technician</button>
+            <p class="muted" id="loginMsg"></p>
+        </form>
+        <p class="muted">Technician accounts are created by the administrator.</p>
+    </main>
+    <script src="js/api.js"></script>
+    <script>
+        console.log("API object:", typeof api);
+        console.log("getUser function:", typeof getUser);
+    </script>
+    <script>document.getElementById('techLogin').addEventListener('submit', async e => { e.preventDefault(); const f = new FormData(e.target); try { const r = await api.post('/auth/technician-login', { email: f.get('email'), password: f.get('password') }); setAuth(r.token, r.user); location.href = 'technician/dashboard.html' } catch (err) { document.getElementById('loginMsg').textContent = err.message } });</script>
+</body>
+
+</html>
