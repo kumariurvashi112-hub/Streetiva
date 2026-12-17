@@ -1,33 +1,56 @@
-require('dotenv').config();
+﻿require('dotenv').config();
+
 const express = require('express');
 const http = require('http');
-const socketio = require('socket.io');
 const cors = require('cors');
-const path = require('path');
-const connectDB = require('./config/db');
-
-// Connect to database
-connectDB();
+const { Server } = require('socket.io');
 
 const app = express();
 const server = http.createServer(app);
-const io = socketio(server, {
-  cors: { origin: '*', methods: ['GET', 'POST'] }
+
+const allowedOrigins = [
+  process.env.FRONTEND_URL,
+  'http://localhost:3000',
+  'http://localhost:5500',
+  'http://127.0.0.1:5500'
+].filter(Boolean);
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    callback(new Error('Origin not allowed by CORS'));
+  },
+  credentials: true
+}));
+
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+const io = new Server(server, {
+  cors: {
+    origin: allowedOrigins,
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    credentials: true
+  }
 });
 
-// Middleware
-app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.set('io', io);
 
-// Make io accessible to routes
-app.use((req, res, next) => {
-  req.io = io;
-  next();
+io.on('connection', socket => {
+  console.log('Client connected:', socket.id);
+
+  socket.on('join-user', userId => {
+    if (userId) socket.join('user-' + userId);
+  });
+
+  socket.on('disconnect', () => {
+    console.log('Client disconnected:', socket.id);
+  });
 });
 
-// Routes
+// API routes
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/complaints', require('./routes/complaints'));
 app.use('/api/streetlights', require('./routes/streetlights'));
@@ -38,46 +61,40 @@ app.use('/api/analytics', require('./routes/analytics'));
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'OK', message: 'STREETIVA API is running', timestamp: new Date() });
-});
-
-// Socket.io connection handling
-io.on('connection', (socket) => {
-  console.log('Client connected:', socket.id);
-  socket.on('join', (userId) => {
-    socket.join(userId);
-    console.log(`User ${userId} joined their room`);
-  });
-  socket.on('disconnect', () => {
-    console.log('Client disconnected:', socket.id);
+  res.json({
+    success: true,
+    message: 'Streetiva Supabase backend is running!',
+    database: 'Supabase',
+    timestamp: new Date().toISOString()
   });
 });
 
-// Seed admin on startup
-const seedAdmin = async () => {
-  try {
-    const User = require('./models/User');
-    const bcrypt = require('bcryptjs');
-    const existing = await User.findOne({ role: 'admin' });
-    if (!existing) {
-      await User.create({
-        name: 'Admin',
-        email: 'admin@streetiva.com',
-        phone: '9999999999',
-        address: 'STREETIVA HQ',
-        password: 'Admin@123',
-        role: 'admin',
-        employeeID: 'ADM001'
-      });
-      console.log('✅ Default admin created: admin@streetiva.com / Admin@123');
-    }
-  } catch (err) {
-    console.error('Seed error:', err.message);
-  }
-};
+// Unknown route
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'API route not found.'
+  });
+});
+
+// Error handler
+app.use((err, req, res, next) => {
+  console.error('Server error:', err.message);
+
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.message || 'Internal server error.'
+  });
+});
 
 const PORT = process.env.PORT || 5000;
+
 server.listen(PORT, () => {
-  console.log(`🚀 STREETIVA Server running on port ${PORT}`);
-  setTimeout(seedAdmin, 2000);
+  console.log('================================');
+  console.log(' STREETIVA BACKEND STARTED');
+  console.log('================================');
+  console.log('Port:', PORT);
+  console.log('Database: Supabase');
+  console.log('API: http://localhost:' + PORT + '/api');
+  console.log('================================');
 });

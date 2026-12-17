@@ -1,116 +1,312 @@
-const express = require('express');
+﻿const express = require('express');
 const router = express.Router();
-const jwt = require('jsonwebtoken');
-const User = require('../models/User');
+const { supabase, authClient } = require('../config/supabase');
 const { protect } = require('../middleware/auth');
 const { logActivity } = require('../utils/helpers');
 
-const generateToken = (id) => jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+function formatUser(profile) {
+  return {
+    _id: profile.id,
+    userID: profile.user_id,
+    name: profile.name,
+    email: profile.email,
+    phone: profile.phone,
+    address: profile.address,
+    role: profile.role,
+    specialization: profile.specialization,
+    employeeID: profile.employee_id,
+    profilePic: profile.profile_pic
+  };
+}
 
-// @POST /api/auth/register
+async function login(req, res, requiredRole) {
+  const { email, password } = req.body;
+
+  if (!email || !password) {
+    return res.status(400).json({
+      success: false,
+      message: 'Email and password are required.'
+    });
+  }
+
+  const { data, error } = await authClient.auth.signInWithPassword({
+    email: email.trim().toLowerCase(),
+    password
+  });
+
+  if (error || !data.user) {
+    return res.status(401).json({
+      success: false,
+      message: 'Invalid email or password.'
+    });
+  }
+
+  const { data: profile, error: profileError } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('id', data.user.id)
+    .single();
+
+  if (profileError || !profile || !profile.is_active) {
+    return res.status(401).json({
+      success: false,
+      message: 'User profile not found or inactive.'
+    });
+  }
+
+  if (profile.role !== requiredRole) {
+    return res.status(403).json({
+      success: false,
+      message: 'This account cannot use this login.'
+    });
+  }
+
+  await supabase.from('profiles')
+    .update({ last_login: new Date().toISOString() })
+    .eq('id', profile.id);
+
+  await logActivity({
+    user: profile.id,
+    userName: profile.name,
+    userRole: profile.role,
+    action: 'LOGIN',
+    relatedType: 'auth',
+    description: profile.name + ' logged in'
+  });
+
+  return res.json({
+    success: true,
+    message: 'Login successful.',
+    token: data.session.access_token,
+    user: formatUser(profile)
+  });
+}
+
 router.post('/register', async (req, res) => {
   try {
-    const { name, email, phone, address, password, confirmPassword } = req.body;
-    if (!name || !email || !phone || !address || !password) {
-      return res.status(400).json({ success: false, message: 'All fields are required' });
-    }
-    if (password !== confirmPassword) {
-      return res.status(400).json({ success: false, message: 'Passwords do not match' });
-    }
-    if (password.length < 6) {
-      return res.status(400).json({ success: false, message: 'Password must be at least 6 characters' });
-    }
-    const existing = await User.findOne({ email });
-    if (existing) return res.status(400).json({ success: false, message: 'Email already registered' });
+    const {
+      name, email, phone, address, password, confirmPassword
+    } = req.body;
 
-    const user = await User.create({ name, email, phone, address, password, role: 'user' });
-    await logActivity({ user: user._id, userName: user.name, userRole: 'user', action: 'USER_REGISTERED', relatedType: 'user', description: `New user registered: ${user.email}` });
-    res.status(201).json({ success: true, message: 'Registration successful', token: generateToken(user._id), user: { _id: user._id, name: user.name, email: user.email, role: user.role, userID: user.userID } });
+    if (!name || !email || !phone || !address || !password) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please fill all required fields.'
+      });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({
+        success: false,
+        message: 'Password must contain at least 6 characters.'
+      });
+    }
+
+    if (confirmPassword && password !== confirmPassword) {
+      return res.status(400).json({
+        success: false,
+        message: 'Passwords do not match.'
+      });
+    }
+
+    const { data: created, error: createError } =
+      await supabase.auth.admin.createUser({
+        email: email.trim().toLowerCase(),
+        password,
+        email_confirm: true,
+        user_metadata: { name }
+      });
+
+    if (createError) {
+      return res.status(400).json({
+        success: false,
+        message: createError.message
+      });
+    }
+
+    const userID = 'USR' + Date.now();
+
+    const { error: profileError } = await supabase
+      .from('profiles')
+      .insert({
+        id: created.user.id,
+        user_id: userID,
+        name,
+        email: email.trim().toLowerCase(),
+        phone,
+        address,
+        role: 'user'
+      });
+
+    if (profileError) {
+      await supabase.auth.admin.deleteUser(created.user.id);
+      throw profileError;
+    }
+
+    await logActivity({
+      user: created.user.id,
+      userName: name,
+      userRole: 'user',
+      action: 'REGISTER',
+      relatedType: 'auth',
+      description: name + ' registered'
+    });
+
+    const { data: sessionData, error: loginError } =
+      await authClient.auth.signInWithPassword({
+        email: email.trim().toLowerCase(),
+        password
+      });
+
+    if (loginError) {
+      return res.status(201).json({
+        success: true,
+        message: 'Registration successful. Please login.',
+        user: {
+          _id: created.user.id,
+          userID,
+          name,
+          email,
+          role: 'user'
+        }
+      });
+    }
+
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', created.user.id)
+      .single();
+
+    return res.status(201).json({
+      success: true,
+      message: 'Registration successful.',
+      token: sessionData.session.access_token,
+      user: formatUser(profile)
+    });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    console.error('Registration error:', err.message);
+    return res.status(500).json({
+      success: false,
+      message: err.message || 'Registration failed.'
+    });
   }
 });
 
-// @POST /api/auth/login
 router.post('/login', async (req, res) => {
   try {
-    const { email, password } = req.body;
-    const user = await User.findOne({ email, role: 'user' });
-    if (!user || !(await user.matchPassword(password))) {
-      return res.status(401).json({ success: false, message: 'Invalid email or password' });
-    }
-    user.lastLogin = new Date();
-    await user.save({ validateBeforeSave: false });
-    await logActivity({ user: user._id, userName: user.name, userRole: user.role, action: 'USER_LOGIN', relatedType: 'auth', description: `User logged in: ${user.email}` });
-    res.json({ success: true, token: generateToken(user._id), user: { _id: user._id, name: user.name, email: user.email, role: user.role, userID: user.userID, phone: user.phone } });
+    return await login(req, res, 'user');
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    console.error(err.message);
+    return res.status(500).json({
+      success: false,
+      message: 'Login failed.'
+    });
   }
 });
 
-// @POST /api/auth/admin-login
 router.post('/admin-login', async (req, res) => {
   try {
-    const { email, password } = req.body;
-    const user = await User.findOne({ email, role: 'admin' });
-    if (!user || !(await user.matchPassword(password))) {
-      return res.status(401).json({ success: false, message: 'Invalid admin credentials' });
-    }
-    user.lastLogin = new Date();
-    await user.save({ validateBeforeSave: false });
-    await logActivity({ user: user._id, userName: user.name, userRole: 'admin', action: 'ADMIN_LOGIN', relatedType: 'auth', description: `Admin logged in: ${user.email}` });
-    res.json({ success: true, token: generateToken(user._id), user: { _id: user._id, name: user.name, email: user.email, role: user.role, userID: user.userID } });
+    return await login(req, res, 'admin');
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    console.error(err.message);
+    return res.status(500).json({
+      success: false,
+      message: 'Admin login failed.'
+    });
   }
 });
 
-// @POST /api/auth/technician-login
 router.post('/technician-login', async (req, res) => {
   try {
-    const { email, password } = req.body;
-    const user = await User.findOne({ email, role: 'technician' });
-    if (!user || !(await user.matchPassword(password))) {
-      return res.status(401).json({ success: false, message: 'Invalid technician credentials' });
-    }
-    user.lastLogin = new Date();
-    await user.save({ validateBeforeSave: false });
-    await logActivity({ user: user._id, userName: user.name, userRole: 'technician', action: 'TECHNICIAN_LOGIN', relatedType: 'auth', description: `Technician logged in: ${user.email}` });
-    res.json({ success: true, token: generateToken(user._id), user: { _id: user._id, name: user.name, email: user.email, role: user.role, userID: user.userID, specialization: user.specialization } });
+    return await login(req, res, 'technician');
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    console.error(err.message);
+    return res.status(500).json({
+      success: false,
+      message: 'Technician login failed.'
+    });
   }
 });
 
-// @GET /api/auth/me
-router.get('/me', protect, async (req, res) => {
-  res.json({ success: true, user: req.user });
+router.get('/me', protect, (req, res) => {
+  res.json({
+    success: true,
+    user: formatUser(req.user)
+  });
 });
 
-// @PUT /api/auth/profile
 router.put('/profile', protect, async (req, res) => {
   try {
     const { name, phone, address } = req.body;
-    const user = await User.findByIdAndUpdate(req.user._id, { name, phone, address }, { new: true }).select('-password');
-    res.json({ success: true, user });
+
+    const { data, error } = await supabase
+      .from('profiles')
+      .update({
+        name: name ?? req.user.name,
+        phone: phone ?? req.user.phone,
+        address: address ?? req.user.address,
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', req.user.id)
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    res.json({
+      success: true,
+      message: 'Profile updated.',
+      user: formatUser(data)
+    });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    res.status(500).json({
+      success: false,
+      message: err.message
+    });
   }
 });
 
-// @PUT /api/auth/change-password
 router.put('/change-password', protect, async (req, res) => {
   try {
     const { currentPassword, newPassword } = req.body;
-    const user = await User.findById(req.user._id);
-    if (!(await user.matchPassword(currentPassword))) {
-      return res.status(400).json({ success: false, message: 'Current password is incorrect' });
+
+    if (!currentPassword || !newPassword || newPassword.length < 6) {
+      return res.status(400).json({
+        success: false,
+        message: 'Enter your current password and a new password of at least 6 characters.'
+      });
     }
-    user.password = newPassword;
-    await user.save();
-    res.json({ success: true, message: 'Password updated successfully' });
+
+    const { error: verifyError } =
+      await authClient.auth.signInWithPassword({
+        email: req.user.email,
+        password: currentPassword
+      });
+
+    if (verifyError) {
+      return res.status(400).json({
+        success: false,
+        message: 'Current password is incorrect.'
+      });
+    }
+
+    const { error } = await supabase.auth.admin.updateUserById(
+      req.user.id,
+      { password: newPassword }
+    );
+
+    if (error) throw error;
+
+    res.json({
+      success: true,
+      message: 'Password changed successfully.'
+    });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    res.status(500).json({
+      success: false,
+      message: err.message
+    });
   }
 });
 
